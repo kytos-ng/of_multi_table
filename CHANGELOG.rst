@@ -6,6 +6,11 @@ All notable changes to the of_multi_table NApp will be documented in this file.
 [UNRELEASED] - Under development
 ********************************
 
+Added
+=====
+- Validate that pipelines using ``telemetry_int`` put ``mef_eline`` groups on table 0
+  and ``telemetry_int`` groups on higher tables.
+
 [2025.2.0] - 2026-02-02
 ***********************
 

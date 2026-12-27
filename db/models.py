@@ -154,6 +154,27 @@ class PipelineBaseDoc(DocumentBaseModel):
                     content[napp] |= set(table_groups[napp])
         return pipeline
 
+    @field_validator("multi_table")
+    @classmethod
+    def validate_telemetry_tables(cls, pipeline):
+        """INT send_report runs in table 0 before the telemetry tables."""
+        telemetry_tables = set()
+        eline_tables = set()
+        for table in pipeline:
+            groups = table.napps_table_groups or {}
+            if groups.get("telemetry_int"):
+                telemetry_tables.add(table.table_id)
+            if groups.get("mef_eline"):
+                eline_tables.add(table.table_id)
+
+        if 0 in telemetry_tables:
+            raise ValueError("telemetry_int table groups must use table IDs above 0")
+        if telemetry_tables and eline_tables != {0}:
+            raise ValueError(
+                "telemetry_int requires mef_eline table groups on table 0 only"
+            )
+        return pipeline
+
     @staticmethod
     def projection() -> dict:
         """Base model for projection"""

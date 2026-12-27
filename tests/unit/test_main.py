@@ -505,8 +505,11 @@ class TestMain:
                         "of_lldp": ["base"],
                         "mef_eline": ["epl", "evpl"],
                         "coloring": ["base"],
-                        "telemetry_int": ["epl", "evpl"],
                     },
+                },
+                {
+                    "table_id": 1,
+                    "napps_table_groups": {"telemetry_int": ["epl", "evpl"]},
                 },
             ],
         }
